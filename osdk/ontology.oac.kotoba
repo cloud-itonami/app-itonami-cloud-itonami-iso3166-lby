@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-lby
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.lbymarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-lby")
+  (:iri-base "https://itonami.cloud/ns/lby-market-entry-compliance#")
+
+  (class :lby-market-entry-compliance/InvestmentPromotionStatute
+    (:extends [:kotoba/Resource])
+    (:implements [:lby-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :lby-market-entry-compliance/statuteId)
+    (:required [:lby-market-entry-compliance/statuteId :lby-market-entry-compliance/articleNumber :lby-market-entry-compliance/provisionText :lby-market-entry-compliance/exclusionFlag :lby-market-entry-compliance/enactmentDate :lby-market-entry-compliance/checkResultId])
+    (:invariant "All five governor checks must pass in priority order before any commit decision; spec-basis citation and evidence-checklist completeness are")
+    (:meaning "Enforces five priority-ordered governor checks as hard constraints; no human approver can override a hard violation."))
+
+  (class :lby-market-entry-compliance/MarketEntryApplication
+    (:extends [:kotoba/Resource])
+    (:implements [:lby-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :lby-market-entry-compliance/applicationId)
+    (:required [:lby-market-entry-compliance/applicationId :lby-market-entry-compliance/applicantName :lby-market-entry-compliance/applicantCountry :lby-market-entry-compliance/entryType :lby-market-entry-compliance/submittedAt :lby-market-entry-compliance/status])
+    (:invariant "Every state transition must be recorded as an append-only AuditLedgerEntry; no transition may skip the govern node.")
+    (:meaning "Orchestrates the market-entry workflow through compiled kotoba-lang/langgraph StateGraph nodes: intake -> advise -> govern -> decide -> comm"))
+
+  (class :lby-market-entry-compliance/GovernorCheckResult
+    (:extends [:kotoba/Resource])
+    (:implements [:lby-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :lby-market-entry-compliance/checkResultId)
+    (:required [:lby-market-entry-compliance/checkResultId :lby-market-entry-compliance/checkPriority :lby-market-entry-compliance/checkName :lby-market-entry-compliance/passed :lby-market-entry-compliance/hardViolation :lby-market-entry-compliance/evidenceCitations :lby-market-entry-compliance/evaluatedAt :lby-market-entry-compliance/applicationId])
+    (:invariant "Ledger entries are immutable once written; no entry may be deleted or modified after recording.")
+    (:meaning "Maintains an append-only, tamper-evident record of all pipeline state transitions, decisions, and approvals."))
+
+  (class :lby-market-entry-compliance/OfficeBalanceFloor
+    (:extends [:kotoba/Resource])
+    (:implements [:lby-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :lby-market-entry-compliance/floorId)
+    (:required [:lby-market-entry-compliance/floorId :lby-market-entry-compliance/minimumAmountLyd :lby-market-entry-compliance/currencyCode :lby-market-entry-compliance/sourceAuthority :lby-market-entry-compliance/sourceUrl :lby-market-entry-compliance/verifiedAt :lby-market-entry-compliance/checkResultId])
+    (:invariant "The balance floor check is performed independently of other governor checks and is a hard violation if the minimum is not met.")
+    (:meaning "Independently validates that a foreign company representative office maintains the LYD 150,000 minimum bank balance documented by the Minist"))
+
+  (class :lby-market-entry-compliance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:lby-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :lby-market-entry-compliance/ledgerEntryId)
+    (:required [:lby-market-entry-compliance/ledgerEntryId :lby-market-entry-compliance/applicationId :lby-market-entry-compliance/stateTransition :lby-market-entry-compliance/actorId :lby-market-entry-compliance/decision :lby-market-entry-compliance/recordedAt])
+    (:invariant "A governor check result without a valid statute citation is automatically a hard violation regardless of check outcome.")
+    (:meaning "Ensures every governor check result cites the specific statutory provision (Law No. 9 of 2010 or related) that authorizes the check."))
+
+  (class :lby-market-entry-compliance/CommercialRegistryProcedure
+    (:extends [:kotoba/Resource])
+    (:implements [:lby-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :lby-market-entry-compliance/procedureId)
+    (:required [:lby-market-entry-compliance/procedureId :lby-market-entry-compliance/procedureName :lby-market-entry-compliance/requiredDocuments :lby-market-entry-compliance/processingDays :lby-market-entry-compliance/applicableEntryType :lby-market-entry-compliance/lastUpdated :lby-market-entry-compliance/applicationId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A documented procedure from the Ministry of Economy and Trade's Commercial Registry for company or business registration in Libya."))
+
+  (relation :lby-market-entry-compliance/applicationHasGovernorChecks
+    (:from :lby-market-entry-compliance/MarketEntryApplication)
+    (:to :lby-market-entry-compliance/GovernorCheckResult)
+    (:foreign-key :lby-market-entry-compliance/applicationId))
+
+  (relation :lby-market-entry-compliance/governorCheckReferencesStatute
+    (:from :lby-market-entry-compliance/GovernorCheckResult)
+    (:to :lby-market-entry-compliance/InvestmentPromotionStatute)
+    (:foreign-key :lby-market-entry-compliance/checkResultId))
+
+  (relation :lby-market-entry-compliance/governorCheckValidatesAgainstFloor
+    (:from :lby-market-entry-compliance/GovernorCheckResult)
+    (:to :lby-market-entry-compliance/OfficeBalanceFloor)
+    (:foreign-key :lby-market-entry-compliance/checkResultId))
+
+  (relation :lby-market-entry-compliance/applicationHasLedgerEntries
+    (:from :lby-market-entry-compliance/MarketEntryApplication)
+    (:to :lby-market-entry-compliance/AuditLedgerEntry)
+    (:foreign-key :lby-market-entry-compliance/applicationId))
+
+  (relation :lby-market-entry-compliance/applicationFollowsProcedure
+    (:from :lby-market-entry-compliance/MarketEntryApplication)
+    (:to :lby-market-entry-compliance/CommercialRegistryProcedure)
+    (:foreign-key :lby-market-entry-compliance/applicationId))
+
+  (action :lby-market-entry-compliance/submit-market-entry-application
+    (:target :lby-market-entry-compliance/MarketEntryApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new market-entry application record and initiates the StateGraph pipeline from the intake node."))
+
+  (action :lby-market-entry-compliance/evaluate-governor-check
+    (:target :lby-market-entry-compliance/GovernorCheckResult)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs a single governor check against an application and records the pass/fail result with evidence citations."))
+
+  (action :lby-market-entry-compliance/approve-market-entry
+    (:target :lby-market-entry-compliance/MarketEntryApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a human approver decision to commit a market-entry application after all governor checks pass."))
+
+  (action :lby-market-entry-compliance/hold-market-entry-application
+    (:target :lby-market-entry-compliance/MarketEntryApplication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Places a market-entry application on hold pending additional evidence or approval resolution."))
+
+  (action :lby-market-entry-compliance/verify-office-balance-floor
+    (:target :lby-market-entry-compliance/OfficeBalanceFloor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-verifies the minimum bank-account-balance floor against the authoritative source and updates the verification timestamp."))
+
+)
