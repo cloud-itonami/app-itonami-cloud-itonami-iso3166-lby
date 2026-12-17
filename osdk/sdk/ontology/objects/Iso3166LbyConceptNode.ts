@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryApplication } from './MarketEntryApplication.js';
+import type { Iso3166LbySchemeEntry } from './Iso3166LbySchemeEntry.js';
+import type { Iso3166LbyCrosswalkEdge } from './Iso3166LbyCrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CommercialRegistryProcedure {
+export namespace Iso3166LbyConceptNode {
   export type PropertyKeys =
-    | 'applicableEntryType'
-    | 'applicationId'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastUpdated'
-    | 'procedureId'
-    | 'procedureName'
-    | 'processingDays'
-    | 'requiredDocuments'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly application: $SingleLinkAccessor<MarketEntryApplication>;
+    readonly crosswalkEdges: Iso3166LbyCrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166LbySchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicableEntryType'
+     *   display name: 'CanonicalLabel'
      */
-    readonly applicableEntryType: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ApplicationId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly applicationId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +91,33 @@ export namespace CommercialRegistryProcedure {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'HierarchyDepth'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcedureId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly procedureId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcedureName'
+     *   display name: 'ParentConceptCode'
      */
-    readonly procedureName: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcessingDays'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly processingDays: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiredDocuments'
+     *   display name: 'SchemeEntryId'
      */
-    readonly requiredDocuments: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +133,35 @@ export namespace CommercialRegistryProcedure {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CommercialRegistryProcedure, CommercialRegistryProcedure.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166LbyConceptNode, Iso3166LbyConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CommercialRegistryProcedure.Props = keyof CommercialRegistryProcedure.Props,
-  > = $Osdk.Instance<CommercialRegistryProcedure, OPTIONS, K>;
+    K extends keyof Iso3166LbyConceptNode.Props = keyof Iso3166LbyConceptNode.Props,
+  > = $Osdk.Instance<Iso3166LbyConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CommercialRegistryProcedure.Props = keyof CommercialRegistryProcedure.Props,
+    K extends keyof Iso3166LbyConceptNode.Props = keyof Iso3166LbyConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CommercialRegistryProcedure extends $ObjectTypeDefinition {
+export interface Iso3166LbyConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CommercialRegistryProcedure';
-  primaryKeyApiName: 'procedureId';
+  apiName: 'Iso3166LbyConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CommercialRegistryProcedure.ObjectSet;
-    props: CommercialRegistryProcedure.Props;
-    linksType: CommercialRegistryProcedure.Links;
-    strictProps: CommercialRegistryProcedure.StrictProps;
-    requiredProps: 'procedureId';
-    apiName: 'CommercialRegistryProcedure';
-    description: "A documented procedure from the Ministry of Economy and Trade's Commercial Registry for company or business registration in Libya.";
-    displayName: 'Commercial Registry Procedure';
+    objectSet: Iso3166LbyConceptNode.ObjectSet;
+    props: Iso3166LbyConceptNode.Props;
+    linksType: Iso3166LbyConceptNode.Links;
+    strictProps: Iso3166LbyConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Iso3166LbyConceptNode';
+    description: 'Deterministic classification node implementing oac.KuniChiikiBunrui.';
+    displayName: 'ISO3166-LBY Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +169,43 @@ export interface CommercialRegistryProcedure extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      application: $ObjectMetadata.Link<MarketEntryApplication, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Iso3166LbyCrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166LbySchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'procedureId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicableEntryType'
+       *   display name: 'CanonicalLabel'
        */
-      applicableEntryType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ApplicationId'
+       *   display name: 'CanonicalTargetId'
        */
-      applicationId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +233,33 @@ export interface CommercialRegistryProcedure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'HierarchyDepth'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcedureId'
+       *   display name: 'OntologyVerificationState'
        */
-      procedureId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcedureName'
+       *   display name: 'ParentConceptCode'
        */
-      procedureName: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcessingDays'
+       *   display name: 'RepositoryAnchorId'
        */
-      processingDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiredDocuments'
+       *   display name: 'SchemeEntryId'
        */
-      requiredDocuments: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +273,21 @@ export interface CommercialRegistryProcedure extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CommercialRegistryProcedure';
+    rid: 'ri.Iso3166LbyConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'procedureId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CommercialRegistryProcedure = {
+export const Iso3166LbyConceptNode = {
   type: 'object',
-  apiName: 'CommercialRegistryProcedure',
+  apiName: 'Iso3166LbyConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'procedureId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CommercialRegistryProcedure',
+    rid: 'ri.Iso3166LbyConceptNode',
   },
-} satisfies CommercialRegistryProcedure & { internalDoNotUseMetadata: { rid: string } } as CommercialRegistryProcedure;
+} satisfies Iso3166LbyConceptNode & { internalDoNotUseMetadata: { rid: string } } as Iso3166LbyConceptNode;
