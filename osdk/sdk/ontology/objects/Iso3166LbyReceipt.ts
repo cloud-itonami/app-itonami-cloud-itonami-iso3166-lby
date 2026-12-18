@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernorCheckResult } from './GovernorCheckResult.js';
+import type { Iso3166LbySchemeEntry } from './Iso3166LbySchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,45 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OfficeBalanceFloor {
+export namespace Iso3166LbyReceipt {
   export type PropertyKeys =
-    | 'checkResultId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currencyCode'
     | 'egressPermitted'
     | 'executionMode'
-    | 'floorId'
     | 'governanceStatus'
-    | 'minimumAmountLyd'
-    | 'sourceAuthority'
-    | 'sourceUrl'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
     | 'verifiedAt';
 
   export interface Links {
-    readonly governorCheck: $SingleLinkAccessor<GovernorCheckResult>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166LbySchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckResultId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkResultId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CurrencyCode'
-     */
-    readonly currencyCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,33 +64,45 @@ export namespace OfficeBalanceFloor {
     /**
      *   property status: active
      *
-     *   display name: 'FloorId'
-     */
-    readonly floorId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MinimumAmountLyd'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly minimumAmountLyd: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceAuthority'
+     *   display name: 'ReceiptId'
      */
-    readonly sourceAuthority: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace OfficeBalanceFloor {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OfficeBalanceFloor, OfficeBalanceFloor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166LbyReceipt, Iso3166LbyReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OfficeBalanceFloor.Props = keyof OfficeBalanceFloor.Props,
-  > = $Osdk.Instance<OfficeBalanceFloor, OPTIONS, K>;
+    K extends keyof Iso3166LbyReceipt.Props = keyof Iso3166LbyReceipt.Props,
+  > = $Osdk.Instance<Iso3166LbyReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OfficeBalanceFloor.Props = keyof OfficeBalanceFloor.Props,
+    K extends keyof Iso3166LbyReceipt.Props = keyof Iso3166LbyReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OfficeBalanceFloor extends $ObjectTypeDefinition {
+export interface Iso3166LbyReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OfficeBalanceFloor';
-  primaryKeyApiName: 'floorId';
+  apiName: 'Iso3166LbyReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OfficeBalanceFloor.ObjectSet;
-    props: OfficeBalanceFloor.Props;
-    linksType: OfficeBalanceFloor.Links;
-    strictProps: OfficeBalanceFloor.StrictProps;
-    requiredProps: 'floorId';
-    apiName: 'OfficeBalanceFloor';
-    description: 'A documented minimum bank-account-balance requirement for a foreign company representative office, maintained by the Ministry of Economy and Trade.';
-    displayName: 'Office Balance Floor';
+    objectSet: Iso3166LbyReceipt.ObjectSet;
+    props: Iso3166LbyReceipt.Props;
+    linksType: Iso3166LbyReceipt.Links;
+    strictProps: Iso3166LbyReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166LbyReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-LBY.';
+    displayName: 'ISO3166-LBY Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,36 +160,30 @@ export interface OfficeBalanceFloor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governorCheck: $ObjectMetadata.Link<GovernorCheckResult, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166LbySchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'floorId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CheckResultId'
+       *   display name: 'CanonicalTargetId'
        */
-      checkResultId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CurrencyCode'
-       */
-      currencyCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,33 +199,45 @@ export interface OfficeBalanceFloor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FloorId'
-       */
-      floorId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MinimumAmountLyd'
+       *   display name: 'OntologyVerificationState'
        */
-      minimumAmountLyd: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceAuthority'
+       *   display name: 'ReceiptId'
        */
-      sourceAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface OfficeBalanceFloor extends $ObjectTypeDefinition {
        */
       verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.OfficeBalanceFloor';
+    rid: 'ri.Iso3166LbyReceipt';
     status: 'ACTIVE';
-    titleProperty: 'floorId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OfficeBalanceFloor = {
+export const Iso3166LbyReceipt = {
   type: 'object',
-  apiName: 'OfficeBalanceFloor',
+  apiName: 'Iso3166LbyReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'floorId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OfficeBalanceFloor',
+    rid: 'ri.Iso3166LbyReceipt',
   },
-} satisfies OfficeBalanceFloor & { internalDoNotUseMetadata: { rid: string } } as OfficeBalanceFloor;
+} satisfies Iso3166LbyReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166LbyReceipt;

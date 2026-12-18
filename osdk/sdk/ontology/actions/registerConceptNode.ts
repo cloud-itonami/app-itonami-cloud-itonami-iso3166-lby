@@ -8,29 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace evaluateGovernorCheck {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    applicationId: {
-      displayName: 'ApplicationId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    checkName: {
-      displayName: 'CheckName';
+    classificationCode: {
+      displayName: 'ClassificationCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    checkPriority: {
-      displayName: 'CheckPriority';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    checkResultId: {
-      displayName: 'CheckResultId';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,18 +47,6 @@ export namespace evaluateGovernorCheck {
       nullable: false;
       type: 'boolean';
     };
-    evaluatedAt: {
-      displayName: 'EvaluatedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    evidenceCitations: {
-      displayName: 'EvidenceCitations';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -71,17 +59,35 @@ export namespace evaluateGovernorCheck {
       nullable: false;
       type: 'string';
     };
-    hardViolation: {
-      displayName: 'HardViolation';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    passed: {
-      displayName: 'Passed';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,32 +104,34 @@ export namespace evaluateGovernorCheck {
   };
 
   /**
-   * Runs a single governor check against an application and records the pass/fail result with evidence citations.
+   * Deterministically register a ISO3166-LBY concept node from the official codebook.
    */
   export interface Params {
-    readonly applicationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly checkName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly checkPriority: ActionParam.PrimitiveType<'integer'>;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly checkResultId: ActionParam.PrimitiveType<'string'>;
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly evaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly evidenceCitations?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hardViolation?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly passed: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +141,71 @@ export namespace evaluateGovernorCheck {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs a single governor check against an application and records the pass/fail result with evidence citations.
+     * Deterministically register a ISO3166-LBY concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: evaluateGovernorCheck.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<evaluateGovernorCheck.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Runs a single governor check against an application and records the pass/fail result with evidence citations.
+ * Deterministically register a ISO3166-LBY concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [applicationId]
- * @param {ActionParam.PrimitiveType<"string">} checkName
- * @param {ActionParam.PrimitiveType<"integer">} checkPriority
- * @param {ActionParam.PrimitiveType<"string">} checkResultId
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} [evaluatedAt]
- * @param {ActionParam.PrimitiveType<"string">} [evidenceCitations]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [hardViolation]
- * @param {ActionParam.PrimitiveType<"boolean">} passed
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface evaluateGovernorCheck extends ActionDefinition<evaluateGovernorCheck.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'evaluateGovernorCheck';
-    description: 'Runs a single governor check against an application and records the pass/fail result with evidence citations.';
-    displayName: 'Evaluate Governor Check';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISO3166-LBY concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      GovernorCheckResult: {
+      Iso3166LbyConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: evaluateGovernorCheck.ParamsDefinition;
-    rid: 'ri.action.evaluate-governor-check';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'evaluate-governor-check';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: evaluateGovernorCheck.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'evaluateGovernorCheck';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'evaluate-governor-check';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const evaluateGovernorCheck: evaluateGovernorCheck = {
-  apiName: 'evaluateGovernorCheck',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'evaluate-governor-check',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
